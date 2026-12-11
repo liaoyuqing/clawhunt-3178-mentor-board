@@ -394,7 +394,7 @@ def main():
         pass
     verbose = "-v" in sys.argv[1:]
     print("verify_script.py · 带教看板录屏脚本结构校验")
-    print("repo root: %s" % ROOT)
+    print("repo root: . (脚本位置 tests/verify_script.py，向上两级)")
     if not MASTER.exists():
         print("FAIL 缺少 %s" % MASTER)
         print("SCRIPT_CHECK_FAILED failed=1")

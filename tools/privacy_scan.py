@@ -6,6 +6,8 @@
     python tools/privacy_scan.py        # 命中即退出码 1
 
 扫描范围：.md / .py / .json / .txt / .log 等文本文件，跳过二进制与导出件。
+跳过自身与本脚本的报告文件 docs/checks/privacy-scan.log（报告里逐条回显规则名与命中样本，
+自己扫自己必然命中规则名）。
 """
 
 import re
@@ -31,6 +33,8 @@ def iter_files():
         if not path.is_file():
             continue
         if path.resolve() == SELF:
+            continue
+        if path.name == "privacy-scan.log":
             continue
         if path.suffix.lower() not in TEXT_SUFFIXES:
             continue

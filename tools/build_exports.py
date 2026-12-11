@@ -18,8 +18,9 @@ from pathlib import Path
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Pt
+from docx.shared import Cm, Pt
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -85,6 +86,30 @@ def add_table(doc, rows):
         for i, text in enumerate(row[: len(header)]):
             cells[i].text = ""
             add_inline(cells[i].paragraphs[0], text)
+    # 任何一行都不跨页断开：一行镜头被切成两半最难读
+    for row in table.rows:
+        tr_pr = row._tr.get_or_add_trPr()
+        no_split = OxmlElement("w:cantSplit")
+        no_split.set(qn("w:val"), "true")
+        tr_pr.append(no_split)
+    if len(header) == 6 and header[0] in ("镜头序号", "序号"):
+        # 镜头表按内容长度分配列宽，避免旁白列被挤成窄条；
+        # 必须写 tblLayout=fixed + gridCol，否则 Word/LibreOffice 会按内容重新自动布局。
+        widths = (1.2, 2.6, 3.6, 5.4, 2.8, 1.4)
+        table.autofit = False
+        layout = OxmlElement("w:tblLayout")
+        layout.set(qn("w:type"), "fixed")
+        table._tbl.tblPr.append(layout)
+        for idx, w in enumerate(widths):
+            table.columns[idx].width = Cm(w)
+        for row in table.rows:
+            for cell, w in zip(row.cells, widths):
+                cell.width = Cm(w)
+        # 表头跨页重复
+        tr_pr = table.rows[0]._tr.get_or_add_trPr()
+        header_flag = OxmlElement("w:tblHeader")
+        header_flag.set(qn("w:val"), "true")
+        tr_pr.append(header_flag)
     doc.add_paragraph()
 
 
@@ -157,9 +182,18 @@ def add_footer(doc, text):
         par.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
 
+def set_margins(doc):
+    for section in doc.sections:
+        section.left_margin = Cm(2.0)
+        section.right_margin = Cm(2.0)
+        section.top_margin = Cm(1.8)
+        section.bottom_margin = Cm(1.8)
+
+
 def build_docx():
     doc = Document()
     set_base_style(doc)
+    set_margins(doc)
     render_markdown(doc, DOCS / "recording-script.md")
     doc.add_page_break()
     render_markdown(doc, DOCS / "demo-data.md")
@@ -174,15 +208,19 @@ def to_pdf(docx_path):
     if not SOFFICE.exists():
         print("FAIL 找不到 soffice：%s" % SOFFICE)
         return None
+    rel_out = str(docx_path.parent.relative_to(ROOT)).replace("\\", "/")
+    rel_docx = str(docx_path.relative_to(ROOT)).replace("\\", "/")
     cmd = [str(SOFFICE), "--headless", "--norestore", "--convert-to", "pdf",
-           "--outdir", str(docx_path.parent), str(docx_path)]
-    print("run: %s" % " ".join(cmd))
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+           "--outdir", rel_out, rel_docx]
+    print("run: soffice --headless --norestore --convert-to pdf --outdir %s %s"
+          % (rel_out, rel_docx))
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=300, cwd=str(ROOT))
     print("soffice rc=%d" % proc.returncode)
-    if proc.stdout.strip():
-        print(proc.stdout.strip())
+    # soffice 会把绝对路径按本机代码页回显，直接打印会污染日志；只保留行数与 rc。
+    print("soffice stdout lines=%d（回显含本机路径编码噪音，已省略）"
+          % len([ln for ln in proc.stdout.splitlines() if ln.strip()]))
     if proc.stderr.strip():
-        print(proc.stderr.strip())
+        print("soffice stderr lines=%d" % len(proc.stderr.splitlines()))
     pdf = docx_path.with_suffix(".pdf")
     return pdf if pdf.exists() else None
 
