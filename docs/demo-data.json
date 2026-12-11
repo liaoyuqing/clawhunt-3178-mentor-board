@@ -1,0 +1,270 @@
+{
+  "demo": true,
+  "notice": "演示数据，非真实业务",
+  "generated_for": "S4-TRAIN-028 带教看板操作录屏",
+  "new_hires": [
+    {
+      "name": "林砚",
+      "employee_id": "N-0417",
+      "site": "静安店",
+      "mentor": "沈聿",
+      "hired_at": "2026-10-14",
+      "path_completion": {
+        "pct": 68,
+        "passed": 11,
+        "total": 16
+      },
+      "quizzes": [
+        {
+          "name": "会员权益",
+          "score": 82
+        },
+        {
+          "name": "空间安全",
+          "score": 91
+        },
+        {
+          "name": "数据合规",
+          "score": 58
+        }
+      ],
+      "sparring": {
+        "avg": 3.6,
+        "rounds": 5,
+        "comment": "需求确认到位，边界表述偏松"
+      },
+      "shadow_tasks": {
+        "done": 3,
+        "total": 7,
+        "overdue_days": 4,
+        "items": [
+          "带看 2/4",
+          "工单录入 1/2",
+          "早会主持 0/1"
+        ]
+      },
+      "board_status": "red",
+      "demo": true
+    },
+    {
+      "name": "周叙",
+      "employee_id": "N-0423",
+      "site": "徐汇店",
+      "mentor": "罗玫",
+      "hired_at": "2026-09-30",
+      "path_completion": {
+        "pct": 92,
+        "passed": 15,
+        "total": 16
+      },
+      "quizzes": [
+        {
+          "name": "会员权益",
+          "score": 88
+        },
+        {
+          "name": "空间安全",
+          "score": 95
+        },
+        {
+          "name": "数据合规",
+          "score": 84
+        }
+      ],
+      "sparring": {
+        "avg": 4.5,
+        "rounds": 5,
+        "comment": "开场与收尾完整，异议处理稳"
+      },
+      "shadow_tasks": {
+        "done": 7,
+        "total": 7,
+        "overdue_days": 0,
+        "items": [
+          "带看 4/4",
+          "工单录入 2/2",
+          "早会主持 1/1"
+        ]
+      },
+      "board_status": "green",
+      "demo": true
+    },
+    {
+      "name": "陶然",
+      "employee_id": "N-0431",
+      "site": "前滩店",
+      "mentor": "程雨",
+      "hired_at": "2026-10-08",
+      "path_completion": {
+        "pct": 76,
+        "passed": 12,
+        "total": 16
+      },
+      "quizzes": [
+        {
+          "name": "会员权益",
+          "score": 90
+        },
+        {
+          "name": "空间安全",
+          "score": 79
+        },
+        {
+          "name": "数据合规",
+          "score": 62
+        }
+      ],
+      "sparring": {
+        "avg": 3.9,
+        "rounds": 5,
+        "comment": "讲解清楚，节奏偏快"
+      },
+      "shadow_tasks": {
+        "done": 4,
+        "total": 7,
+        "overdue_days": 1,
+        "items": [
+          "带看 3/4",
+          "工单录入 1/2",
+          "早会主持 0/1"
+        ]
+      },
+      "board_status": "yellow",
+      "demo": true
+    },
+    {
+      "name": "祁越",
+      "employee_id": "N-0445",
+      "site": "虹桥店",
+      "mentor": "沈聿",
+      "hired_at": "2026-10-21",
+      "path_completion": {
+        "pct": 54,
+        "passed": 9,
+        "total": 16
+      },
+      "quizzes": [
+        {
+          "name": "会员权益",
+          "score": 61
+        },
+        {
+          "name": "空间安全",
+          "score": 70
+        },
+        {
+          "name": "数据合规",
+          "score": 55
+        }
+      ],
+      "sparring": {
+        "avg": 3.4,
+        "rounds": 5,
+        "comment": "开场缺少需求确认，报价话术生硬"
+      },
+      "shadow_tasks": {
+        "done": 2,
+        "total": 7,
+        "overdue_days": 3,
+        "items": [
+          "带看 1/4",
+          "工单录入 1/2",
+          "早会主持 0/1"
+        ]
+      },
+      "board_status": "red",
+      "demo": true
+    }
+  ],
+  "departed": {
+    "name": "顾清",
+    "employee_id": "E-0209",
+    "site": "静安店",
+    "role": "会员顾问",
+    "tenure": "3 年 2 个月",
+    "hired_at": "2023-10-09",
+    "left_at": "2026-12-05",
+    "account": {
+      "status": "disabled",
+      "data_retention_days": 180
+    },
+    "successor": {
+      "name": "沈聿",
+      "employee_id": "E-0186",
+      "open_members": 3
+    },
+    "handover_count": 7,
+    "demo": true
+  },
+  "handover_assets": [
+    {
+      "seq": 1,
+      "type": "会员",
+      "id": "M-1201",
+      "summary": "会员甲（制造业，年度会员，剩 4 个月）",
+      "status": "正常，续约窗口 2027-02"
+    },
+    {
+      "seq": 2,
+      "type": "会员",
+      "id": "M-1207",
+      "summary": "会员乙（跨境电商，季度付）",
+      "status": "正常，季度续费中"
+    },
+    {
+      "seq": 3,
+      "type": "会员",
+      "id": "M-1215",
+      "summary": "会员丙（设计工作室，年度会员）",
+      "status": "正常，待补一份服务确认单"
+    },
+    {
+      "seq": 4,
+      "type": "会员",
+      "id": "M-1222",
+      "summary": "会员丁（供应链服务，试用转正评估中）",
+      "status": "关注，试用期剩 6 周"
+    },
+    {
+      "seq": 5,
+      "type": "商机",
+      "id": "O-3301",
+      "summary": "会员乙增购 2 个工位（阶段：方案确认）",
+      "status": "进行中，待报价确认"
+    },
+    {
+      "seq": 6,
+      "type": "商机",
+      "id": "O-3312",
+      "summary": "会员甲引荐的园区合作（阶段：初次接洽）",
+      "status": "进行中，待约二次沟通"
+    },
+    {
+      "seq": 7,
+      "type": "待办",
+      "id": "T-5521",
+      "summary": "会员丙服务确认单补签",
+      "status": "逾期 2 天"
+    }
+  ],
+  "members": [
+    {
+      "name": "沈聿",
+      "employee_id": "E-0186",
+      "site": "静安店",
+      "role": "资深会员顾问"
+    },
+    {
+      "name": "罗玫",
+      "employee_id": "E-0173",
+      "site": "徐汇店",
+      "role": "会员顾问"
+    },
+    {
+      "name": "程雨",
+      "employee_id": "E-0191",
+      "site": "前滩店",
+      "role": "会员顾问"
+    }
+  ]
+}
