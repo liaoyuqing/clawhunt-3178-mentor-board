@@ -1,9 +1,9 @@
 build_exports.py · Markdown -> DOCX -> PDF
-wrote docs/exports/mentor-board.docx (52059 bytes)
+wrote docs/exports/mentor-board.docx (52058 bytes)
 run: soffice --headless --norestore --convert-to pdf --outdir docs/exports docs/exports/mentor-board.docx
 soffice rc=0
 soffice stdout lines=2（回显含本机路径编码噪音，已省略）
-docx: docs/exports/mentor-board.docx  (52059 bytes)
+docx: docs/exports/mentor-board.docx  (52058 bytes)
 docx: 段落=72 表格=11 六列镜头行合计=41
 pdf : docs/exports/mentor-board.pdf  (811114 bytes, 13 页)
 pdf 首页文本：演示数据，非真实业务 会 空 平台 员 间 · 教看板操作 屏脚本（带 录 6 段） 演示数据，非真实业务。 文中所有人名、工号、门店、会员与商机均为虚构，仅用于录制与验收；交付物不含客户名称 与任何真实个人信息。  读者是录制者。每一镜都
